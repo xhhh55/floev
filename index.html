@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كابتن أحمد جمال | منصة التدريب المتكاملة</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ================= ROOT & THEME ================= */
+:root {
+    --red:#e10600;
+    --black:#0e0e0e;
+    --dark:#141414;
+    --gray:#aaa;
+    --white:#fff;
+    --radius:14px;
+    --shadow:0 25px 60px rgba(225,6,0,.35);
+    --transition:.35s ease;
+    
+    /* ألوان إضافية للثيمات */
+    --blue:#0066cc;
+    --green:#00a651;
+    --orange:#ff6b00;
+    --purple:#8e44ad;
+}
+
+/* ================= GLOBAL ================= */
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background:var(--black);
+    color:var(--white);
+    line-height:1.6;
+    overflow-x: hidden;
+}
+a {
+    text-decoration:none;
+    color:inherit;
+}
+.container {
+    width:92%;
+    max-width:1300px;
+    margin:auto;
+}
+
+/* ================= HEADER & NAV ================= */
+header {
+    background:rgba(11, 11, 11, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid rgba(225,6,0,0.3);
+    position:sticky;
+    top:0;
+    z-index:999;
+    padding: 5px 0;
+}
+.header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo i {
+    font-size: 2.5rem;
+    color: var(--red);
+}
+.logo-text h1 {
+    font-size:1.8rem;
+    font-weight:800;
+    color:var(--red);
+    margin: 0;
+}
+.logo-text p {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin: 0;
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+nav a {
+    margin:0 8px;
+    color:#ddd;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:var(--radius);
+    transition:var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+nav a:hover {
+    background:rgba(225,6,0,.2);
+    color:var(--red);
+}
+nav a.active {
+    background:rgba(225,6,0,.3);
+    color:var(--red);
+}
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.cart {
+    position:relative;
+    font-size:1.4rem;
+    cursor:pointer;
+}
+.cart span {
+    position:absolute;
+    top:-8px;
+    right:-8px;
+    background:var(--red);
+    border-radius:50%;
+    padding:2px 6px;
+    font-size:.7rem;
+    font-weight: bold;
+}
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+.settings-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+.settings-btn:hover {
+    background: var(--red);
+    transform: rotate(30deg);
+}
+
+/* ================= HERO SLIDER ================= */
+.hero-slider {
+    position: relative;
+    height: 85vh;
+    min-height: 600px;
+    overflow: hidden;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    display: flex;
+    align-items: center;
+}
+.slide.active {
+    opacity: 1;
+}
+.slide-1 {
+    background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.8)),
+                url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48") center/cover;
+}
+.slide-2 {
+    background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.8)),
+                url("https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b") center/cover;
+}
+.slide-3 {
+    background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.8)),
+                url("https://images.unsplash.com/photo-1534367507877-0edd93bd013b") center/cover;
+}
+.slide-content {
+    max-width: 650px;
+    padding: 40px;
+    background: rgba(11, 11, 11, 0.85);
+    border-radius: var(--radius);
+    margin-left: 60px;
+    backdrop-filter: blur(5px);
+}
+.slide-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+.slide-content h1 span {
+    color: var(--red);
+}
+.slide-content p {
+    color: #ccc;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+.slider-nav {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+.slider-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.slider-dot.active {
+    background: var(--red);
+    transform: scale(1.3);
+}
+.slider-arrows {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+.arrow {
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.arrow:hover {
+    background: var(--red);
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+    padding:14px 28px;
+    border:none;
+    cursor:pointer;
+    border-radius:var(--radius);
+    font-weight:700;
+    transition:var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+.btn-primary {
+    background:linear-gradient(135deg, #e10600, #ff2a2a);
+    color:#fff;
+    box-shadow:var(--shadow);
+}
+.btn-outline {
+    background:transparent;
+    border:2px solid var(--red);
+    color:var(--red);
+}
+.btn-success {
+    background:linear-gradient(135deg, #00a651, #00cc66);
+    color: #fff;
+}
+.btn-warning {
+    background:linear-gradient(135deg, #ff6b00, #ff8c00);
+    color: #fff;
+}
+.btn-secondary {
+    background:linear-gradient(135deg, #0066cc, #0099ff);
+    color: #fff;
+}
+.btn:hover {
+    transform:translateY(-3px) scale(1.03);
+}
+
+/* ================= SECTIONS ================= */
+section {
+    padding: 80px 0;
+}
+.section-title {
+    text-align:center;
+    margin-bottom:50px;
+}
+.section-title h2 {
+    font-size:2.6rem;
+    position: relative;
+    display: inline-block;
+}
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 80px;
+    height: 4px;
+    background: var(--red);
+    border-radius: 2px;
+}
+.section-title span {
+    color:var(--red);
+}
+.section-title p {
+    color:#aaa;
+    margin-top:30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ================= PROGRAMS (7 CATEGORIES) ================= */
+.programs {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:30px;
+}
+.card {
+    background:linear-gradient(180deg, #141414, #0b0b0b);
+    border:1px solid rgba(225,6,0,.35);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:var(--transition);
+    position: relative;
+}
+.card:hover {
+    transform:translateY(-12px);
+    box-shadow:var(--shadow);
+}
+.card-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--red);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 2;
+}
+.card img {
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+.card-body {
+    padding:25px;
+}
+.card-body h3 {
+    margin-bottom:10px;
+    font-size: 1.4rem;
+}
+.card-body p {
+    color:#aaa;
+    font-size:.95rem;
+    margin-bottom: 20px;
+    min-height: 60px;
+}
+.price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin:15px 0;
+}
+.price .amount {
+    font-size:1.8rem;
+    font-weight:800;
+    color:var(--red);
+}
+.original-price {
+    text-decoration: line-through;
+    color: #777;
+    font-size: 1rem;
+    margin-right: 10px;
+}
+.currency-selector {
+    margin: 15px 0;
+    display: flex;
+    gap: 10px;
+}
+.currency-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid #333;
+    color: #ddd;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+.currency-btn.active {
+    background: var(--red);
+    color: white;
+}
+
+/* ================= SCHEDULE TABLE ================= */
+.schedule-container {
+    background: linear-gradient(180deg, #141414, #0b0b0b);
+    border: 1px solid rgba(225,6,0,.35);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.schedule-table th {
+    background: rgba(225,6,0,0.2);
+    padding: 20px;
+    text-align: center;
+    font-weight: 700;
+    border-bottom: 2px solid var(--red);
+}
+.schedule-table td {
+    padding: 18px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+.schedule-table tr:hover {
+    background: rgba(225,6,0,0.1);
+}
+.status-badge {
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.status-available {
+    background: rgba(0, 166, 81, 0.2);
+    color: #00cc66;
+}
+.status-full {
+    background: rgba(255, 107, 0, 0.2);
+    color: #ff8c00;
+}
+
+/* ================= DASHBOARDS ================= */
+.dashboard-section {
+    margin: 50px 0;
+}
+.dashboard {
+    display:grid;
+    grid-template-columns: 260px 1fr;
+    gap:30px;
+}
+.sidebar {
+    background:#0f0f0f;
+    border:1px solid #1f1f1f;
+    border-radius:var(--radius);
+    padding:20px;
+    height: fit-content;
+}
+.sidebar h3 {
+    padding: 15px;
+    border-bottom: 1px solid #333;
+    margin-bottom: 20px;
+    color: var(--red);
+}
+.sidebar a {
+    display:block;
+    padding:14px;
+    margin-bottom:8px;
+    border-radius:var(--radius);
+    color:#ccc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+}
+.sidebar a:hover {
+    background:rgba(225,6,0,.2);
+    color:var(--red);
+}
+.sidebar a.active {
+    background:rgba(225,6,0,.3);
+    color:var(--red);
+}
+.dashboard-content {
+    background:#0f0f0f;
+    border:1px solid #1f1f1f;
+    border-radius:var(--radius);
+    padding:30px;
+}
+
+/* Client Dashboard */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #333;
+}
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), #ff2a2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    border: 4px solid rgba(255,255,255,0.1);
+}
+.profile-info h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+.profile-info p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+.badge {
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 10px;
+}
+.badge-primary {
+    background: rgba(225,6,0,0.2);
+    color: var(--red);
+}
+.badge-success {
+    background: rgba(0, 166, 81, 0.2);
+    color: #00cc66;
+}
+
+/* Achievements */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+.achievement-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius);
+    padding: 25px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+.achievement-card:hover {
+    border-color: var(--red);
+    transform: translateY(-5px);
+}
+.achievement-card i {
+    font-size: 2.5rem;
+    color: var(--red);
+    margin-bottom: 15px;
+}
+.achievement-card h4 {
+    margin-bottom: 10px;
+}
+
+/* Coach Dashboard */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.stat-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius);
+    padding: 25px;
+    text-align: center;
+    border: 1px solid #333;
+}
+.stat-card i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--red);
+}
+.stat-card .number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--red);
+    display: block;
+    margin: 10px 0;
+}
+.stat-card .label {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* ================= CHAT SYSTEM ================= */
+.chat-container {
+    background:#0e0e0e;
+    border-radius:var(--radius);
+    border:1px solid #1f1f1f;
+    display:flex;
+    flex-direction:column;
+    height:500px;
+}
+.chat-header {
+    background:linear-gradient(135deg, #e10600, #ff2a2a);
+    padding:20px;
+    font-weight:700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.chat-status {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.9);
+}
+.chat-status.online::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #00cc66;
+    border-radius: 50%;
+    margin-left: 5px;
+}
+.chat-messages {
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.msg {
+    max-width:70%;
+    padding:12px 18px;
+    border-radius:18px;
+    position: relative;
+}
+.sent {
+    background:var(--red);
+    margin-right:auto;
+    border-bottom-right-radius: 5px;
+}
+.received {
+    background:#1c1c1c;
+    margin-left:auto;
+    border-bottom-left-radius: 5px;
+}
+.msg-time {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 5px;
+    text-align: right;
+}
+.chat-input {
+    display:flex;
+    gap:10px;
+    padding:20px;
+    border-top:1px solid #1f1f1f;
+}
+.chat-input input {
+    flex:1;
+    padding:14px;
+    border-radius:30px;
+    border:1px solid #333;
+    outline:none;
+    background: rgba(255,255,255,0.05);
+    color: white;
+}
+
+/* ================= CART & CHECKOUT ================= */
+.cart-modal {
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:400px;
+    height:100vh;
+    background:#0b0b0b;
+    transition:.4s;
+    z-index:1001;
+    padding:25px;
+    overflow-y: auto;
+    border-left: 1px solid #333;
+}
+.cart-modal.active {
+    right:0;
+}
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+.close-cart {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.cart-item {
+    border-bottom:1px solid #1f1f1f;
+    padding:20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.cart-item-info h4 {
+    margin-bottom: 5px;
+}
+.cart-item-price {
+    color: var(--red);
+    font-weight: bold;
+}
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cart-total {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid var(--red);
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* Payment Methods */
+.payment-methods {
+    margin-top: 30px;
+}
+.payment-method {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid #333;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.payment-method:hover, .payment-method.active {
+    border-color: var(--red);
+    background: rgba(225,6,0,0.1);
+}
+.payment-method i {
+    font-size: 2rem;
+    color: var(--red);
+}
+
+/* ================= SETTINGS PANEL ================= */
+.settings-panel {
+    position: fixed;
+    top: 0;
+    left: -400px;
+    width: 380px;
+    height: 100vh;
+    background: #0b0b0b;
+    z-index: 1002;
+    padding: 30px;
+    overflow-y: auto;
+    transition: .4s;
+    border-right: 1px solid #333;
+}
+.settings-panel.active {
+    left: 0;
+}
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+}
+.settings-option {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #333;
+}
+.settings-option:last-child {
+    border-bottom: none;
+}
+.settings-option h4 {
+    margin-bottom: 15px;
+    color: var(--red);
+}
+.color-themes {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+.theme-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.theme-btn.active {
+    border-color: white;
+}
+.theme-red { background: #e10600; }
+.theme-blue { background: #0066cc; }
+.theme-green { background: #00a651; }
+.theme-orange { background: #ff6b00; }
+.theme-purple { background: #8e44ad; }
+
+.language-select {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #333;
+    color: white;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.switch-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #333;
+    transition: .4s;
+    border-radius: 34px;
+}
+.switch-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .switch-slider {
+    background-color: var(--red);
+}
+input:checked + .switch-slider:before {
+    transform: translateX(30px);
+}
+
+/* ================= OVERLAY ================= */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    display: none;
+}
+.overlay.active {
+    display: block;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background:#000;
+    padding:60px 0 30px;
+    margin-top: 60px;
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+.footer-column h3 {
+    color: var(--red);
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 10px;
+}
+.footer-column h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--red);
+}
+.footer-column ul {
+    list-style: none;
+}
+.footer-column li {
+    margin-bottom: 12px;
+}
+.footer-column a {
+    color: #aaa;
+    transition: var(--transition);
+}
+.footer-column a:hover {
+    color: var(--red);
+    padding-right: 8px;
+}
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #333;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 1200px){
+    .slide-content h1 {
+        font-size: 3rem;
+    }
+}
+@media(max-width: 992px){
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+    .slide-content {
+        margin: 0 30px;
+    }
+    nav a span {
+        display: none;
+    }
+}
+@media(max-width: 768px){
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .slide-content h1 {
+        font-size: 2.5rem;
+    }
+    .programs {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .cart-modal, .settings-panel {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+@media(max-width: 576px){
+    .section-title h2 {
+        font-size: 2rem;
+    }
+    .btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+<div class="container header">
+<div class="logo">
+    <i class="fas fa-dumbbell"></i>
+    <div class="logo-text">
+        <h1>كابتن أحمد جمال</h1>
+        <p>منصة التدريب المتكاملة</p>
+    </div>
+</div>
+<nav>
+    <a href="#home" class="active"><i class="fas fa-home"></i> <span>الرئيسية</span></a>
+    <a href="#programs"><i class="fas fa-dumbbell"></i> <span>البرامج</span></a>
+    <a href="#schedule"><i class="fas fa-calendar-alt"></i> <span>الجدول</span></a>
+    <a href="#tracking"><i class="fas fa-chart-line"></i> <span>المتابعة</span></a>
+    <a href="#chat"><i class="fas fa-comments"></i> <span>الدردشة</span></a>
+</nav>
+<div class="header-actions">
+    <div class="cart" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartCount">0</span>
+    </div>
+    <div class="user-menu" onclick="toggleDashboard()">
+        <div class="user-avatar">م</div>
+    </div>
+    <button class="settings-btn" onclick="toggleSettings()">
+        <i class="fas fa-cog"></i>
+    </button>
+</div>
+</div>
+</header>
+
+<!-- ================= HERO SLIDER ================= -->
+<section class="hero-slider" id="home">
+    <div class="slide slide-1 active">
+        <div class="container">
+            <div class="slide-content">
+                <h1>TRANSFORM <span>YOUR BODY</span></h1>
+                <p>منصة تدريب أونلاين متكاملة مع كابتن أحمد جمال. برامج تدريبية شخصية، جدول متابعة، دردشة مباشرة مع المدرب، ولوحة تحكم متطورة.</p>
+                <button class="btn btn-primary"><i class="fas fa-play-circle"></i> ابدأ رحلتك الآن</button>
+                <button class="btn btn-outline"><i class="fas fa-eye"></i> استعرض البرامج</button>
+            </div>
+        </div>
+    </div>
+    <div class="slide slide-2">
+        <div class="container">
+            <div class="slide-content">
+                <h1>خطط <span>تدريب شخصية</span></h1>
+                <p>احصل على خطة تدريب مخصصة تناسب أهدافك ومستواك الرياضي مع متابعة أسبوعية وتعديلات مستمرة.</p>
+                <button class="btn btn-primary"><i class="fas fa-user-check"></i> اختر برنامجك</button>
+                <button class="btn btn-outline"><i class="fas fa-question-circle"></i> استشارة مجانية</button>
+            </div>
+        </div>
+    </div>
+    <div class="slide slide-3">
+        <div class="container">
+            <div class="slide-content">
+                <h1>مجتمع <span>رياضي داعم</span></h1>
+                <p>انضم إلى مجتمعنا الرياضي النشط، شارك إنجازاتك، احصل على الدعم والتشجيع من المدرب والمتدربين.</p>
+                <button class="btn btn-primary"><i class="fas fa-users"></i> انضم للمجتمع</button>
+                <button class="btn btn-outline"><i class="fas fa-trophy"></i> شاهد الإنجازات</button>
+            </div>
+        </div>
+    </div>
+    <div class="slider-arrows">
+        <button class="arrow prev-slide"><i class="fas fa-chevron-right"></i></button>
+        <button class="arrow next-slide"><i class="fas fa-chevron-left"></i></button>
+    </div>
+    <div class="slider-nav">
+        <div class="slider-dot active" data-slide="0"></div>
+        <div class="slider-dot" data-slide="1"></div>
+        <div class="slider-dot" data-slide="2"></div>
+    </div>
+</section>
+
+<!-- ================= PROGRAMS SECTION (7 CATEGORIES) ================= -->
+<section id="programs">
+<div class="container">
+<div class="section-title">
+<h2>برامج <span>التدريب</span></h2>
+<p>اختر من بين 7 برامج تدريبية متخصصة تناسب جميع المستويات والأهداف</p>
+</div>
+
+<div class="currency-selector">
+    <button class="currency-btn active" data-currency="usd">USD ($)</button>
+    <button class="currency-btn" data-currency="eur">EUR (€)</button>
+    <button class="currency-btn" data-currency="aed">AED (د.إ)</button>
+    <button class="currency-btn" data-currency="sar">SAR (ر.س)</button>
+</div>
+
+<div class="programs">
+<!-- البرنامج 1 -->
+<div class="card">
+    <div class="card-badge">الأكثر طلباً</div>
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438">
+    <div class="card-body">
+        <h3>برنامج التنشيف المتقدم</h3>
+        <p>خسارة الدهون وبروز العضلات مع الحفاظ على الكتلة العضلية - يشمل نظام غذائي متكامل</p>
+        <div class="price">
+            <div>
+                <span class="original-price">$69</span>
+                <span class="amount" data-usd="49" data-eur="44" data-aed="180" data-sar="185">$49</span>
+            </div>
+            <span class="badge badge-success">3 أشهر</span>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addToCart('برنامج التنشيف المتقدم', 49)"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+    </div>
+</div>
+
+<!-- البرنامج 2 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48">
+    <div class="card-body">
+        <h3>برنامج زيادة الكتلة العضلية</h3>
+        <p>بناء كتلة عضلية قوية مع زيادة القوة البدنية - نظام غذائي عالي البروتين</p>
+        <div class="price">
+            <div>
+                <span class="original-price">$79</span>
+                <span class="amount" data-usd="59" data-eur="53" data-aed="220" data-sar="225">$59</span>
+            </div>
+            <span class="badge badge-success">4 أشهر</span>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addToCart('برنامج زيادة الكتلة العضلية', 59)"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+    </div>
+</div>
+
+<!-- البرنامج 3 -->
+<div class="card">
+    <div class="card-badge">جديد</div>
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b">
+    <div class="card-body">
+        <h3>برنامج المبتدئين الشامل</h3>
+        <p>بداية صحيحة وآمنة للرياضة - تأسيس قوي مع تعليم التقنيات الصحيحة</p>
+        <div class="price">
+            <div>
+                <span class="original-price">$49</span>
+                <span class="amount" data-usd="39" data-eur="35" data-aed="140" data-sar="145">$39</span>
+            </div>
+            <span class="badge badge-success">8 أسابيع</span>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addToCart('برنامج المبتدئين الشامل', 39)"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+    </div>
+</div>
+
+<!-- البرنامج 4 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1534367507877-0edd93bd013b">
+    <div class="card-body">
+        <h3>برنامج كمال الأجسام الاحترافي</h3>
+        <p>للمتسابقين والمحترفين - تدريبات متقدمة لتفصيل العضلات والتجهيز للمسابقات</p>
+        <div class="price">
+            <div>
+                <span class="original-price">$99</span>
+                <span class="amount" data-usd="79" data-eur="71" data-aed="290" data-sar="295">$79</span>
+            </div>
+            <span class="badge badge-primary">6 أشهر</span>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addToCart('برنامج كمال الأجسام الاحترافي', 79)"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+    </div>
+</div>
+
+<!-- البرنامج 5 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1549060279-7e168fce7090">
+    <div class="card-body">
+        <h3>برنامج التأهيل وإعادة التأهيل</h3>
+        <p>للتعافي من الإصابات وللمسنين - تمارين آمنة لاستعادة اللياقة والمرونة</p>
+        <div class="price">
+            <div>
+                <span class="original-price">$89</span>
+                <span class="amount" data-usd="69" data-eur="62" data-aed="250" data-sar="255">$69</span>
+            </div>
+            <span class="badge badge-primary">مخصص</span>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addToCart('برنامج التأهيل وإعادة التأهيل', 69)"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+    </div>
+</div>
+
+<!-- البرنامج 6 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af">
+    <div class="card-body">
+        <h3>برنامج التغذية الرياضية المتقدم</h3>
+        <p>خطط تغذية مخصصة - تحليل الجسم، متابعة أسبوعية، تعديلات حسب التقدم</p>
+        <div class="price">
+            <div>
+                <span class="original-price">$65</span>
+                <span class="amount" data-usd="45" data-eur="40" data-aed="165" data-sar="170">$45</span>
+            </div>
+            <span class="badge badge-success">12 أسبوع</span>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addToCart('برنامج التغذية الرياضية المتقدم', 45)"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+    </div>
+</div>
+
+<!-- البرنامج 7 -->
+<div class="card">
+    <div class="card-badge">حصري</div>
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b">
+    <div class="card-body">
+        <h3>التدريب المباشر أونلاين</h3>
+        <p>جلسات تدريب مباشرة مع الكابتن - متابعة يومية وتصحيح فوري للأداء</p>
+        <div class="price">
+            <div>
+                <span class="original-price">$120</span>
+                <span class="amount" data-usd="89" data-eur="80" data-aed="330" data-sar="335">$89</span>
+            </div>
+            <span class="badge badge-primary">شهري</span>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addToCart('التدريب المباشر أونلاين', 89)"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+    </div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ================= TRAINING SCHEDULE ================= -->
+<section id="schedule">
+<div class="container">
+<div class="section-title">
+<h2>جدول <span>التدريب</span></h2>
+<p>جدول التدريبات الأسبوعي مع كابتن أحمد جمال والمتدربين الآخرين</p>
+</div>
+
+<div class="schedule-container">
+    <table class="schedule-table">
+        <thead>
+            <tr>
+                <th>اليوم</th>
+                <th>الوقت</th>
+                <th>نوع التدريب</th>
+                <th>المدرب</th>
+                <th>المكان</th>
+                <th>الحالة</th>
+                <th>الإجراء</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>السبت</td>
+                <td>8:00 صباحاً - 9:30 صباحاً</td>
+                <td>تمارين كارديو متقدمة</td>
+                <td>كابتن أحمد جمال</td>
+                <td>القاعة الرئيسية</td>
+                <td><span class="status-badge status-available">متاح</span></td>
+                <td><button class="btn btn-success btn-sm"><i class="fas fa-calendar-plus"></i> احجز</button></td>
+            </tr>
+            <tr>
+                <td>الأحد</td>
+                <td>5:00 مساءً - 6:30 مساءً</td>
+                <td>تدريب القوة المتقدم</td>
+                <td>كابتن أحمد جمال</td>
+                <td>قاعة الأوزان</td>
+                <td><span class="status-badge status-available">متاح</span></td>
+                <td><button class="btn btn-success btn-sm"><i class="fas fa-calendar-plus"></i> احجز</button></td>
+            </tr>
+            <tr>
+                <td>الإثنين</td>
+                <td>7:00 صباحاً - 8:30 صباحاً</td>
+                <td>تدريب HIIT مكثف</td>
+                <td>كابتن علي محمد</td>
+                <td>القاعة الرئيسية</td>
+                <td><span class="status-badge status-full">شبه ممتلئ</span></td>
+                <td><button class="btn btn-warning btn-sm"><i class="fas fa-calendar-plus"></i> احجز</button></td>
+            </tr>
+            <tr>
+                <td>الثلاثاء</td>
+                <td>6:00 مساءً - 7:30 مساءً</td>
+                <td>تدريب وظيفي ومرونة</td>
+                <td>كابتن أحمد جمال</td>
+                <td>قاعة متعددة الأغراض</td>
+                <td><span class="status-badge status-available">متاح</span></td>
+                <td><button class="btn btn-success btn-sm"><i class="fas fa-calendar-plus"></i> احجز</button></td>
+            </tr>
+            <tr>
+                <td>الأربعاء</td>
+                <td>8:00 صباحاً - 9:30 صباحاً</td>
+                <td>تمارين المرونة واليوغا</td>
+                <td>كابتن سارة أحمد</td>
+                <td>قاعة اليوغا</td>
+                <td><span class="status-badge status-available">متاح</span></td>
+                <td><button class="btn btn-success btn-sm"><i class="fas fa-calendar-plus"></i> احجز</button></td>
+            </tr>
+            <tr>
+                <td>الخميس</td>
+                <td>5:00 مساءً - 6:30 مساءً</td>
+                <td>تدريب كمال الأجسام المتقدم</td>
+                <td>كابتن أحمد جمال</td>
+                <td>قاعة الأوزان</td>
+                <td><span class="status-badge status-full">شبه ممتلئ</span></td>
+                <td><button class="btn btn-warning btn-sm"><i class="fas fa-calendar-plus"></i> احجز</button></td>
+            </tr>
+            <tr>
+                <td>الجمعة</td>
+                <td>9:00 صباحاً - 10:30 صباحاً</td>
+                <td>تدريب جماعي ترفيهي</td>
+                <td>كابتن أحمد جمال</td>
+                <td>القاعة الرئيسية</td>
+                <td><span class="status-badge status-available">متاح</span></td>
+                <td><button class="btn btn-success btn-sm"><i class="fas fa-calendar-plus"></i> احجز</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</div>
+</section>
+
+<!-- ================= TRACKING & DASHBOARD ================= -->
+<section id="tracking">
+<div class="container">
+<div class="section-title">
+<h2>نظام <span>المتابعة</span></h2>
+<p>تابع تقدمك التدريبي والإنجازات التي تحققها مع كابتن أحمد جمال</p>
+</div>
+
+<div class="dashboard-section">
+    <h3 class="section-title">لوحة تحكم المتدرب</h3>
+    <div class="dashboard">
+        <div class="sidebar">
+            <h3><i class="fas fa-user-circle"></i> محمد أحمد</h3>
+            <a href="#" class="active"><i class="fas fa-chart-line"></i> الإحصائيات</a>
+            <a href="#"><i class="fas fa-weight"></i> تتبع الوزن</a>
+            <a href="#"><i class="fas fa-utensils"></i> الخطة الغذائية</a>
+            <a href="#"><i class="fas fa-dumbbell"></i> التمارين</a>
+            <a href="#"><i class="fas fa-trophy"></i> الإنجازات</a>
+            <a href="#"><i class="fas fa-calendar-alt"></i> المواعيد</a>
+            <a href="#"><i class="fas fa-file-invoice-dollar"></i> الفواتير</a>
+            <a href="#"><i class="fas fa-cog"></i> الإعدادات</a>
+        </div>
+        
+        <div class="dashboard-content">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h2>محمد أحمد</h2>
+                    <p>متدرب منذ: 6 أشهر | العضوية: نشطة</p>
+                    <div>
+                        <span class="badge badge-primary">برنامج التنشيف المتقدم</span>
+                        <span class="badge badge-success">مستوى: متقدم</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-weight"></i>
+                    <div class="number">-8 كجم</div>
+                    <div class="label">خسارة الوزن</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-running"></i>
+                    <div class="number">95%</div>
+                    <div class="label">نسبة الانتظام</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <div class="number">+60%</div>
+                    <div class="label">زيادة القوة</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-heart"></i>
+                    <div class="number">42%</div>
+                    <div class="label">تحسن اللياقة</div>
+                </div>
+            </div>
+            
+            <h3><i class="fas fa-trophy"></i> إنجازاتي</h3>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <i class="fas fa-weight"></i>
+                    <h4>خسارة 8 كجم</h4>
+                    <p>تم تحقيق الهدف في 3 أشهر</p>
+                </div>
+                <div class="achievement-card">
+                    <i class="fas fa-running"></i>
+                    <h4>الجري 5 كم</h4>
+                    <p>تحسن زمن الجري بنسبة 40%</p>
+                </div>
+                <div class="achievement-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h4>زيادة القوة</h4>
+                    <p>زيادة وزن التمرين بنسبة 60%</p>
+                </div>
+                <div class="achievement-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h4>الانتظام</h4>
+                    <p>حضر 95% من الجلسات التدريبية</p>
+                </div>
+            </div>
+            
+            <div class="progress-section" style="margin-top: 30px;">
+                <h4>تقدمي هذا الشهر</h4>
+                <div style="background:#222;border-radius:20px;height:20px;margin:15px 0;">
+                    <div style="background:var(--red);width:75%;height:100%;border-radius:20px;"></div>
+                </div>
+                <p class="text-center">لقد أنجزت 75% من خطة هذا الشهر</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Coach Dashboard -->
+<div class="dashboard-section" style="margin-top: 80px;">
+    <h3 class="section-title">لوحة تحكم الكابتن</h3>
+    <div class="dashboard">
+        <div class="sidebar">
+            <h3><i class="fas fa-user-tie"></i> كابتن أحمد جمال</h3>
+            <a href="#" class="active"><i class="fas fa-chart-pie"></i> نظرة عامة</a>
+            <a href="#"><i class="fas fa-users"></i> المتدربين</a>
+            <a href="#"><i class="fas fa-calendar-check"></i> الجدول</a>
+            <a href="#"><i class="fas fa-comments"></i> المحادثات</a>
+            <a href="#"><i class="fas fa-file-invoice"></i> الفواتير</a>
+            <a href="#"><i class="fas fa-chart-bar"></i> التقارير</a>
+            <a href="#"><i class="fas fa-cog"></i> إعدادات المدرب</a>
+        </div>
+        
+        <div class="dashboard-content">
+            <h2><i class="fas fa-tachometer-alt"></i> نظرة عامة</h2>
+            <p>مرحباً كابتن أحمد، إليك ملخص أداء منصتك اليوم</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="number">48</div>
+                    <div class="label">إجمالي المتدربين</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div class="number">12</div>
+                    <div class="label">جلسات اليوم</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <div class="number">$2,850</div>
+                    <div class="label">الإيرادات الشهرية</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-comments"></i>
+                    <div class="number">23</div>
+                    <div class="label">رسائل جديدة</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h4><i class="fas fa-clock"></i> الجلسات القادمة اليوم</h4>
+                <ul style="margin-top: 15px; list-style: none;">
+                    <li style="padding: 10px; border-bottom: 1px solid #333; display: flex; justify-content: space-between;">
+                        <span>محمد أحمد - تدريب قوة</span>
+                        <span>5:00 مساءً</span>
+                    </li>
+                    <li style="padding: 10px; border-bottom: 1px solid #333; display: flex; justify-content: space-between;">
+                        <span>سارة خالد - تدريب كارديو</span>
+                        <span>6:30 مساءً</span>
+                    </li>
+                    <li style="padding: 10px; border-bottom: 1px solid #333; display: flex; justify-content: space-between;">
+                        <span>علي محمد - استشارة تغذية</span>
+                        <span>7:45 مساءً</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- ================= CHAT SYSTEM ================= -->
+<section id="chat">
+<div class="container">
+<div class="section-title">
+<h2>الدردشة <span>المباشرة</span></h2>
+<p>تواصل مباشر مع كابتن أحمد جمال لأي استفسارات أو متابعة يومية</p>
+</div>
+
+<div class="chat-container">
+<div class="chat-header">
+    <div>
+        <h3>كابتن أحمد جمال</h3>
+        <span class="chat-status online">متصل الآن</span>
+    </div>
+    <div>
+        <button class="btn btn-success btn-sm"><i class="fas fa-phone"></i> اتصال صوتي</button>
+        <button class="btn btn-secondary btn-sm"><i class="fas fa-video"></i> مكالمة فيديو</button>
+    </div>
+</div>
+
+<div class="chat-messages" id="chatMessages">
+    <div class="msg received">
+        <p>مرحباً محمد، كيف كان أداؤك في التمرين اليوم؟</p>
+        <div class="msg-time">10:30 صباحاً</div>
+    </div>
+    <div class="msg sent">
+        <p>كان جيداً كابتن، شعرت بتحسن في أداء تمارين الضغط اليوم</p>
+        <div class="msg-time">10:32 صباحاً</div>
+    </div>
+    <div class="msg received">
+        <p>هذا ممتاز! تذكر أن تركز على تقنية الأداء الصحيحة أكثر من زيادة الوزن</p>
+        <div class="msg-time">10:33 صباحاً</div>
+    </div>
+    <div class="msg sent">
+        <p>نعم سأركز على ذلك. هل تنصحني بزيادة عدد المجموعات في تمرين الأرجل؟</p>
+        <div class="msg-time">10:35 صباحاً</div>
+    </div>
+</div>
+
+<div class="chat-input">
+    <input id="msgInput" placeholder="اكتب رسالتك هنا...">
+    <button class="btn btn-primary" onclick="sendMsg()"><i class="fas fa-paper-plane"></i> إرسال</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ================= CART MODAL ================= -->
+<div class="cart-modal" id="cartModal">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-cart"></i> سلة التسوق</h3>
+        <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    
+    <div id="cartItems">
+        <!-- سيتم إضافة عناصر السلة هنا -->
+        <p style="text-align: center; color: #aaa; margin-top: 50px;">سلة التسوق فارغة</p>
+    </div>
+    
+    <div class="cart-total" id="cartTotalSection" style="display: none;">
+        <span>الإجمالي:</span>
+        <span id="cartTotal">$0</span>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <button class="btn btn-primary btn-block" onclick="proceedToCheckout()"><i class="fas fa-credit-card"></i> إتمام الشراء</button>
+        <button class="btn btn-outline btn-block" style="margin-top: 10px;" onclick="toggleCart()"><i class="fas fa-shopping-bag"></i> مواصلة التسوق</button>
+    </div>
+    
+    <div class="payment-methods" style="margin-top: 30px;">
+        <h4>طرق الدفع المدعومة:</h4>
+        <div class="payment-method active">
+            <i class="fab fa-cc-paypal"></i>
+            <div>
+                <h5>PayPal</h5>
+                <p>الدفع الآمن عبر PayPal</p>
+            </div>
+        </div>
+        <div class="payment-method">
+            <i class="fas fa-credit-card"></i>
+            <div>
+                <h5>بطاقة ائتمان</h5>
+                <p>Visa / MasterCard / Mada</p>
+            </div>
+        </div>
+        <div class="payment-method">
+            <i class="fas fa-university"></i>
+            <div>
+                <h5>تحويل بنكي</h5>
+                <p>تحويل مباشر إلى البنك</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= SETTINGS PANEL ================= -->
+<div class="settings-panel" id="settingsPanel">
+    <div class="settings-header">
+        <h3><i class="fas fa-cog"></i> الإعدادات العامة</h3>
+        <button class="close-cart" onclick="toggleSettings()"><i class="fas fa-times"></i></button>
+    </div>
+    
+    <div class="settings-option">
+        <h4><i class="fas fa-palette"></i> المظهر</h4>
+        <div>الوضع الليلي</div>
+        <label class="switch">
+            <input type="checkbox" id="darkModeToggle" checked>
+            <span class="switch-slider"></span>
+        </label>
+    </div>
+    
+    <div class="settings-option">
+        <h4><i class="fas fa-fill-drip"></i> لون الموقع</h4>
+        <div class="color-themes">
+            <div class="theme-btn theme-red active" data-color="#e10600"></div>
+            <div class="theme-btn theme-blue" data-color="#0066cc"></div>
+            <div class="theme-btn theme-green" data-color="#00a651"></div>
+            <div class="theme-btn theme-orange" data-color="#ff6b00"></div>
+            <div class="theme-btn theme-purple" data-color="#8e44ad"></div>
+        </div>
+    </div>
+    
+    <div class="settings-option">
+        <h4><i class="fas fa-language"></i> اللغة</h4>
+        <select class="language-select" id="languageSelect">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+        </select>
+    </div>
+    
+    <div class="settings-option">
+        <h4><i class="fas fa-bell"></i> الإشعارات</h4>
+        <div style="display: flex; justify-content: space-between;">
+            <span>إشعارات البريد الإلكتروني</span>
+            <label class="switch">
+                <input type="checkbox" id="emailNotifications" checked>
+                <span class="switch-slider"></span>
+            </label>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+            <span>إشعارات التطبيق</span>
+            <label class="switch">
+                <input type="checkbox" id="appNotifications" checked>
+                <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+    
+    <div class="settings-option">
+        <h4><i class="fas fa-user-shield"></i> الخصوصية</h4>
+        <div style="display: flex; justify-content: space-between;">
+            <span>حساب مرئي للمتدربين الآخرين</span>
+            <label class="switch">
+                <input type="checkbox" id="profileVisibility" checked>
+                <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+    
+    <button class="btn btn-primary btn-block" onclick="saveSettings()"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+</div>
+
+<!-- ================= OVERLAY ================= -->
+<div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+<div class="container">
+<div class="footer-content">
+    <div class="footer-column">
+        <h3>كابتن أحمد جمال</h3>
+        <p>منصة التدريب الرياضي المتكاملة التي تساعدك على تحقيق أهدافك البدنية بأسلوب علمي مدروس مع أفضل المدربين.</p>
+        <div style="margin-top: 20px;">
+            <a href="#" style="color: white; margin-left: 15px;"><i class="fab fa-facebook-f fa-lg"></i></a>
+            <a href="#" style="color: white; margin-left: 15px;"><i class="fab fa-twitter fa-lg"></i></a>
+            <a href="#" style="color: white; margin-left: 15px;"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="#" style="color: white; margin-left: 15px;"><i class="fab fa-youtube fa-lg"></i></a>
+        </div>
+    </div>
+    
+    <div class="footer-column">
+        <h3>روابط سريعة</h3>
+        <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#programs">برامج التدريب</a></li>
+            <li><a href="#schedule">جدول التدريب</a></li>
+            <li><a href="#tracking">نظام المتابعة</a></li>
+            <li><a href="#chat">الدردشة مع المدرب</a></li>
+        </ul>
+    </div>
+    
+    <div class="footer-column">
+        <h3>خدماتنا</h3>
+        <ul>
+            <li><a href="#">التدريب الشخصي</a></li>
+            <li><a href="#">التدريب الجماعي</a></li>
+            <li><a href="#">الاستشارات الغذائية</a></li>
+            <li><a href="#">التأهيل الرياضي</a></li>
+            <li><a href="#">التدريب عن بعد</a></li>
+        </ul>
+    </div>
+    
+    <div class="footer-column">
+        <h3>اتصل بنا</h3>
+        <ul>
+            <li><i class="fas fa-map-marker-alt"></i> دبي، الإمارات العربية المتحدة</li>
+            <li><i class="fas fa-phone"></i> +971 50 123 4567</li>
+            <li><i class="fas fa-envelope"></i> info@coachahmedgamal.com</li>
+            <li><i class="fas fa-clock"></i> السبت - الخميس: 8 صباحاً - 10 مساءً</li>
+        </ul>
+    </div>
+</div>
+
+<div class="copyright">
+    <p>جميع الحقوق محفوظة &copy; 2024 مركز كابتن أحمد جمال للتدريب الرياضي | تصميم وتطوير: فريق أحمد جمال</p>
+</div>
+</div>
+</footer>
+
+<script>
+// ================= GLOBAL VARIABLES =================
+let cart = [];
+let currentSlide = 0;
+let currency = 'usd';
+const slides = document.querySelectorAll('.slide');
+const sliderDots = document.querySelectorAll('.slider-dot');
+const cartModal = document.getElementById('cartModal');
+const overlay = document.getElementById('overlay');
+const settingsPanel = document.getElementById('settingsPanel');
+const cartCount = document.getElementById('cartCount');
+const chatMessages = document.getElementById('chatMessages');
+const msgInput = document.getElementById('msgInput');
+
+// ================= INITIALIZATION =================
+document.addEventListener('DOMContentLoaded', function() {
+    // Load saved cart from localStorage
+    const savedCart = localStorage.getItem('fitnessCart');
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        updateCartDisplay();
+    }
+    
+    // Start slider auto rotation
+    startSlider();
+    
+    // Initialize currency buttons
+    initCurrencyButtons();
+    
+    // Initialize theme buttons
+    initThemeButtons();
+});
+
+// ================= SLIDER FUNCTIONS =================
+function startSlider() {
+    setInterval(() => {
+        nextSlide();
+    }, 5000);
+}
+
+function nextSlide() {
+    slides[currentSlide].classList.remove('active');
+    sliderDots[currentSlide].classList.remove('active');
+    
+    currentSlide = (currentSlide + 1) % slides.length;
+    
+    slides[currentSlide].classList.add('active');
+    sliderDots[currentSlide].classList.add('active');
+}
+
+function prevSlide() {
+    slides[currentSlide].classList.remove('active');
+    sliderDots[currentSlide].classList.remove('active');
+    
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    
+    slides[currentSlide].classList.add('active');
+    sliderDots[currentSlide].classList.add('active');
+}
+
+// Event listeners for slider controls
+document.querySelectorAll('.slider-dot').forEach(dot => {
+    dot.addEventListener('click', function() {
+        const slideIndex = parseInt(this.getAttribute('data-slide'));
+        slides[currentSlide].classList.remove('active');
+        sliderDots[currentSlide].classList.remove('active');
+        
+        currentSlide = slideIndex;
+        slides[currentSlide].classList.add('active');
+        sliderDots[currentSlide].classList.add('active');
+    });
+});
+
+document.querySelector('.prev-slide').addEventListener('click', prevSlide);
+document.querySelector('.next-slide').addEventListener('click', nextSlide);
+
+// ================= CART FUNCTIONS =================
+function toggleCart() {
+    cartModal.classList.toggle('active');
+    overlay.classList.toggle('active');
+    if (settingsPanel.classList.contains('active')) {
+        settingsPanel.classList.remove('active');
+    }
+}
+
+function addToCart(name, price) {
+    // Check if item already in cart
+    const existingItem = cart.find(item => item.name === name);
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+    
+    updateCartDisplay();
+    showNotification(`تم إضافة "${name}" إلى سلة التسوق`);
+    saveCartToLocalStorage();
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartDisplay();
+    saveCartToLocalStorage();
+}
+
+function updateCartDisplay() {
+    const cartItemsContainer = document.getElementById('cartItems');
+    const cartTotalSection = document.getElementById('cartTotalSection');
+    const cartTotalElement = document.getElementById('cartTotal');
+    
+    cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+    
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p style="text-align: center; color: #aaa; margin-top: 50px;">سلة التسوق فارغة</p>';
+        cartTotalSection.style.display = 'none';
+        return;
+    }
+    
+    let html = '';
+    let total = 0;
+    
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        html += `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <h4>${item.name}</h4>
+                    <div class="cart-item-price">$${item.price} × ${item.quantity}</div>
+                </div>
+                <div class="cart-item-actions">
+                    <span>$${itemTotal}</span>
+                    <button class="btn btn-danger btn-sm" onclick="removeFromCart(${index})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+    
+    cartItemsContainer.innerHTML = html;
+    cartTotalElement.textContent = `$${total}`;
+    cartTotalSection.style.display = 'flex';
+}
+
+function proceedToCheckout() {
+    if (cart.length === 0) {
+        showNotification('سلة التسوق فارغة. أضف برامج تدريبية أولاً.');
+        return;
+    }
+    
+    const paymentMethod = document.querySelector('.payment-method.active h5').textContent;
+    showNotification(`سيتم توجيهك إلى صفحة الدفع عبر ${paymentMethod}. هذا نموذج تجريبي.`);
+    
+    // Simulate payment processing
+    setTimeout(() => {
+        showNotification('تمت عملية الدفع بنجاح! سيتم تفعيل برامجك قريباً.');
+        cart = [];
+        updateCartDisplay();
+        toggleCart();
+        saveCartToLocalStorage();
+    }, 2000);
+}
+
+function saveCartToLocalStorage() {
+    localStorage.setItem('fitnessCart', JSON.stringify(cart));
+}
+
+// ================= CURRENCY FUNCTIONS =================
+function initCurrencyButtons() {
+    const currencyBtns = document.querySelectorAll('.currency-btn');
+    
+    currencyBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove active class from all buttons
+            currencyBtns.forEach(b => b.classList.remove('active'));
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Update currency
+            currency = this.getAttribute('data-currency');
+            
+            // Update all prices on page
+            updatePricesForCurrency();
+        });
+    });
+}
+
+function updatePricesForCurrency() {
+    const prices = document.querySelectorAll('.amount');
+    const exchangeRates = {
+        usd: 1,
+        eur: 0.9,
+        aed: 3.67,
+        sar: 3.75
+    };
+    const currencySymbols = {
+        usd: '$',
+        eur: '€',
+        aed: 'د.إ',
+        sar: 'ر.س'
+    };
+    
+    prices.forEach(priceElement => {
+        const basePrice = parseFloat(priceElement.getAttribute(`data-${currency}`));
+        if (!isNaN(basePrice)) {
+            const convertedPrice = (basePrice * exchangeRates[currency]).toFixed(2);
+            priceElement.textContent = `${currencySymbols[currency]}${convertedPrice}`;
+        }
+    });
+    
+    // Update cart prices if cart is open
+    if (cart.length > 0) {
+        updateCartDisplay();
+    }
+}
+
+// ================= CHAT FUNCTIONS =================
+function sendMsg() {
+    const message = msgInput.value.trim();
+    if (message === '') return;
+    
+    // Add user message
+    const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    chatMessages.innerHTML += `
+        <div class="msg sent">
+            <p>${message}</p>
+            <div class="msg-time">${time}</div>
+        </div>
+    `;
+    
+    // Clear input
+    msgInput.value = '';
+    
+    // Scroll to bottom
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    
+    // Simulate coach reply after 1 second
+    setTimeout(() => {
+        const replies = [
+            "أتفهم ما تقصده. هل تريد المزيد من التفاصيل؟",
+            "هذا جيد! استمر على هذا النحو.",
+            "أقترح زيادة شدة التمرين بنسبة 10% الأسبوع المقبل.",
+            "لا تنسَ أهمية الراحة والتعافي بين الجلسات التدريبية.",
+            "كيف تشعر بعد تطبيق التعديلات الأخيرة على نظامك الغذائي؟",
+            "رائع! هذا دليل على تقدمك المستمر.",
+            "هل واجهت أي صعوبات في التمرين اليوم؟"
+        ];
+        
+        const randomReply = replies[Math.floor(Math.random() * replies.length)];
+        const replyTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        
+        chatMessages.innerHTML += `
+            <div class="msg received">
+                <p>${randomReply}</p>
+                <div class="msg-time">${replyTime}</div>
+            </div>
+        `;
+        
+        // Scroll to bottom
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 1000);
+}
+
+// Send message on Enter key
+msgInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        sendMsg();
+    }
+});
+
+// ================= SETTINGS FUNCTIONS =================
+function toggleSettings() {
+    settingsPanel.classList.toggle('active');
+    overlay.classList.toggle('active');
+    if (cartModal.classList.contains('active')) {
+        cartModal.classList.remove('active');
+    }
+}
+
+function initThemeButtons() {
+    const themeBtns = document.querySelectorAll('.theme-btn');
+    
+    themeBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove active class from all buttons
+            themeBtns.forEach(b => b.classList.remove('active'));
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Update theme color
+            const color = this.getAttribute('data-color');
+            document.documentElement.style.setProperty('--red', color);
+        });
+    });
+}
+
+function saveSettings() {
+    const darkMode = document.getElementById('darkModeToggle').checked;
+    const emailNotif = document.getElementById('emailNotifications').checked;
+    const appNotif = document.getElementById('appNotifications').checked;
+    const profileVisibility = document.getElementById('profileVisibility').checked;
+    const language = document.getElementById('languageSelect').value;
+    
+    // Save to localStorage
+    const settings = {
+        darkMode,
+        emailNotif,
+        appNotif,
+        profileVisibility,
+        language
+    };
+    
+    localStorage.setItem('fitnessSettings', JSON.stringify(settings));
+    
+    showNotification('تم حفظ الإعدادات بنجاح!');
+    
+    // Apply language change (simulated)
+    if (language !== 'ar') {
+        showNotification(`سيتم تغيير اللغة إلى ${language} بعد إعادة تحميل الصفحة`);
+    }
+    
+    // Close settings panel
+    toggleSettings();
+}
+
+// Load saved settings
+function loadSettings() {
+    const savedSettings = localStorage.getItem('fitnessSettings');
+    if (savedSettings) {
+        const settings = JSON.parse(savedSettings);
+        document.getElementById('darkModeToggle').checked = settings.darkMode;
+        document.getElementById('emailNotifications').checked = settings.emailNotif;
+        document.getElementById('appNotifications').checked = settings.appNotif;
+        document.getElementById('profileVisibility').checked = settings.profileVisibility;
+        document.getElementById('languageSelect').value = settings.language;
+    }
+}
+
+// ================= UTILITY FUNCTIONS =================
+function toggleDashboard() {
+    // Scroll to dashboard section
+    document.getElementById('tracking').scrollIntoView({ behavior: 'smooth' });
+}
+
+function closeAllModals() {
+    cartModal.classList.remove('active');
+    settingsPanel.classList.remove('active');
+    overlay.classList.remove('active');
+}
+
+function showNotification(message) {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--red);
+        color: white;
+        padding: 15px 25px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        z-index: 9999;
+        transition: var(--transition);
+        max-width: 300px;
+        animation: slideIn 0.3s ease;
+    `;
+    
+    // Add keyframes for animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    document.body.appendChild(notification);
+    
+    // Remove notification after 3 seconds
+    setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateX(100%)';
+        
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 3000);
+}
+
+// Load settings on page load
+window.onload = function() {
+    loadSettings();
+    
+    // Show welcome notification
+    setTimeout(() => {
+        showNotification('مرحباً بك في منصة كابتن أحمد جمال للتدريب المتكامل!');
+    }, 1000);
+};
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            // Update active nav link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            this.classList.add('active');
+            
+            // Scroll to target
+            targetElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>
